@@ -314,13 +314,15 @@ footer a{margin-left:16px}
 
 <script>
 /* Edit these values, then redeploy. Empty values hide or soften the matching element. */
+
 const CONFIG = {
-  apply:    "",  // Google Form: beta application URL
-  feedback: "",  // Google Form: beta feedback URL
-  linkedin: "",  // LinkedIn company page URL
-  email:    "revline.iq@proton.me",  // contact address
-  video:    ""   // YouTube embed URL, e.g. "https://www.youtube-nocookie.com/embed/VIDEO_ID"
+  apply:    "https://docs.google.com/forms/d/e/1FAIpQLScZguO-4U5ve3uRv4jE1zZvaFQTgEZXyGjY_lQMeD5Nn-kXBQ/viewform",
+  feedback: "",
+  linkedin: "https://www.linkedin.com/company/revline-iq/",
+  email:    "revline.iq@proton.me",
+  video:    ""
 };
+
 document.getElementById("yr").textContent = new Date().getFullYear();
 document.querySelectorAll("[data-link]").forEach(a=>{
   const k=a.dataset.link, v=CONFIG[k];
