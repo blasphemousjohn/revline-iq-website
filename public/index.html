@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RevLine.IQ – Offline PDF markup and AI review for civil plan sets</title>
+<meta name="description" content="RevLine.IQ is a Windows PDF suite for civil and site engineering plan review, with markup, measurement, revision compare and an on-device AI reviewer. Apply for the free beta.">
+<meta property="og:title" content="RevLine.IQ – PDF review built for civil plan sets">
+<meta property="og:description" content="Markup, measure, compare and run an on-device AI review. Free beta for select reviewers.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0d1219">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232f6bff'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='700' font-size='20' text-anchor='middle' fill='white'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#0d1219; --panel:#131a24; --panel2:#171f2b; --line:#232c3a; --text:#e7eaf0; --mute:#8e99a8;
+  --blue:#2f6bff; --blue2:#5b8cff; --green:#22c55e; --amber:#c9803f; --red:#e5483f;
+  --sans:Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--blue2);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line);background:#0a0f15;position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;text-decoration:none}
+.logo i{width:24px;height:24px;border-radius:6px;background:var(--blue);display:grid;place-items:center;font:700 14px var(--sans);font-style:normal;color:#fff}
+.tag{font:600 10.5px var(--sans);letter-spacing:.5px;color:var(--amber);border:1px solid #6b4a2b;background:#2a1d10;padding:1px 6px;border-radius:4px}
+nav{display:flex;align-items:center;gap:22px}
+nav a{text-decoration:none;color:var(--mute);font-size:14px;font-weight:500}
+nav a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff!important;padding:10px 18px;border-radius:6px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--blue)}
+.btn:hover{background:#1f58e6}
+.btn.ghost{background:transparent;color:var(--text)!important;border-color:#33405a}
+.btn.ghost:hover{background:var(--panel);border-color:var(--blue2)}
+nav .btn{padding:7px 14px;font-size:14px}
+.hero{text-align:center;padding:68px 0 36px}
+h1{font-size:clamp(32px,5.2vw,52px);line-height:1.1;margin:0 auto 18px;letter-spacing:-.8px;font-weight:700;max-width:15em}
+.lede{color:var(--mute);max-width:36em;margin:0 auto 28px;font-size:18px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.fine{font-size:13.5px;color:var(--mute);margin:14px 0 0}
+/* app window mock */
+.shot{padding:20px 0 72px}
+.win{border:1px solid var(--line);border-radius:10px;background:#0a0f15;overflow:hidden;box-shadow:0 30px 90px #000a,0 0 0 1px #0006}
+.tb{height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:12px;border-bottom:1px solid var(--line)}
+.tb b{font-weight:600}.tb span{color:var(--mute)}
+.tb em{font-style:normal;color:var(--mute);font-size:11px;letter-spacing:6px}
+.tabs{display:flex;gap:2px;padding:0 10px;border-bottom:1px solid var(--line);background:#0d1219;font-size:11.5px;font-weight:500;color:var(--mute)}
+.tabs span{padding:9px 12px}
+.tabs .file{background:var(--blue);color:#fff;font-weight:600;margin:4px 6px 0 0;border-radius:3px 3px 0 0;padding:5px 14px}
+.tabs .on{color:var(--text);box-shadow:inset 0 -2px var(--blue)}
+.tools{display:flex;gap:16px;padding:9px 16px;border-bottom:1px solid var(--line);background:#101720;font-size:11.5px;font-weight:500;overflow:hidden;white-space:nowrap}
+.tools span.o{border:1px solid var(--blue);color:var(--blue2);padding:2px 9px;border-radius:4px}
+.tools span.s{border-left:1px solid var(--line);padding-left:16px}
+.body{display:grid;grid-template-columns:1fr 262px}
+.canvas{background:#0f151d radial-gradient(#1b2431 1px,transparent 1px) 0 0/14px 14px;padding:22px}
+.canvas svg{display:block;width:100%;height:auto;box-shadow:0 8px 30px #0009}
+.pane{border-left:1px solid var(--line);background:#0d1219;font-size:12px}
+.pt{display:flex;gap:14px;padding:10px 14px;border-bottom:1px solid var(--line);color:var(--mute);font-weight:500}
+.pt .on{color:var(--blue2);font-weight:600}
+.cm{margin:12px;border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:10px 12px}
+.cm h4{margin:0 0 4px;font-size:12px;display:flex;align-items:center;gap:8px}
+.cm h4 i{width:18px;height:18px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:700 10.5px var(--sans);font-style:normal}
+.cm p{margin:0;color:var(--mute);line-height:1.5}
+.cm small{display:block;margin-top:6px;color:#667284}
+/* sections */
+section{padding:60px 0;border-top:1px solid var(--line)}
+h2{font-size:28px;margin:0 0 10px;letter-spacing:-.4px}
+.sub{color:var(--mute);margin:0 0 30px;max-width:40em}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid div,.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px}
+.grid h3{font-size:16px;margin:0 0 6px}
+.grid p{margin:0;font-size:14.5px;color:var(--mute)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+.check{list-style:none;padding:0;margin:0}
+.check li{padding:9px 0 9px 28px;border-bottom:1px solid var(--line);position:relative;font-size:15.5px}
+.check li::before{content:"";position:absolute;left:3px;top:15px;width:11px;height:6px;border-left:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(-45deg)}
+.find{border-left:3px solid var(--red);border-radius:6px;margin-bottom:12px;padding:14px 16px;background:var(--panel);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14.5px}
+.find b{display:block;margin-bottom:2px;font-size:13.5px}
+.find span{color:var(--mute)}
+ol.steps{list-style:none;margin:0 0 24px;padding:0;counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+ol.steps li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;font-size:14.5px;color:var(--mute)}
+ol.steps li::before{content:counter(s);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:12.5px;margin-bottom:10px}
+ol.steps strong{display:block;color:var(--text);font-size:16px;margin-bottom:3px}
+.notice{border:1px solid #4a3220;background:#1b1410;border-radius:8px;padding:12px 16px;font-size:13.5px;color:#b98a62;max-width:46em}
+.notice b{display:block;font-size:11px;letter-spacing:.6px;margin-bottom:2px;color:var(--amber)}
+.video{aspect-ratio:16/9;border:1px solid var(--line);border-radius:10px;background:var(--panel);display:grid;place-items:center;color:var(--mute);overflow:hidden}
+.video iframe{width:100%;height:100%;border:0}
+details{border-bottom:1px solid var(--line);padding:15px 0}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:20px;line-height:1;color:var(--blue2)}
+details[open] summary::after{content:"\2013"}
+details p{margin:10px 0 0;color:var(--mute);font-size:15px;max-width:44em}
+.band{background:linear-gradient(180deg,#101b33,#0d1219);text-align:center}
+.band .sub{margin-left:auto;margin-right:auto}
+footer{padding:26px 0 40px;font-size:13.5px;color:var(--mute);border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{margin-left:16px}
+@media (max-width:860px){
+  .body{grid-template-columns:1fr}.pane{display:none}
+  .two{grid-template-columns:1fr;gap:28px}
+  .grid{grid-template-columns:1fr 1fr}
+  ol.steps{grid-template-columns:1fr 1fr}
+  nav a:not(.btn){display:none}
+  .tools span:nth-child(n+6){display:none}
+  .canvas{padding:12px}
+}
+@media (max-width:520px){.grid,ol.steps{grid-template-columns:1fr}.hero{padding-top:44px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top"><i>R</i>RevLine.IQ <span class="tag">BETA</span></a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#ai">AI review</a>
+      <a href="#beta">Beta</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn" data-link="apply" href="#apply">Apply for beta</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap hero">
+  <h1>PDF review, built for civil plan sets.</h1>
+  <p class="lede">Mark up sheets, measure to scale, compare revisions and run an AI plan check that stays on your computer. Drawing files are processed locally. Activation, the initial AI engine download and update checks require an internet connection.</p>
+  <div class="cta">
+    <a class="btn" data-link="apply" href="#apply">Apply for the free beta</a>
+    <a class="btn ghost" href="#video">Watch the demo</a>
+  </div>
+  <p class="fine">Windows 10/11, 64-bit. Beta access is limited and by invitation.</p>
+</div>
+
+<div class="wrap shot">
+  <div class="win" role="img" aria-label="RevLine.IQ window showing a sanitary sewer plan sheet with a red revision cloud and two AI review comments in the side panel">
+    <div class="tb"><span>&nbsp;</span><b>C-101 Sanitary Sewer Plan <span>&mdash; RevLine.IQ</span> <span class="tag">BETA</span></b><em>&minus;&#9633;&times;</em></div>
+    <div class="tabs"><span class="file">FILE</span><span class="on">HOME</span><span>EDIT</span><span>INSERT</span><span>MARKUP</span><span>MEASURE</span><span>REVIEW</span><span>VIEW</span><span>HELP</span></div>
+    <div class="tools"><span>New</span><span class="o">Open PDF</span><span>Save</span><span>Export</span><span class="s">Add Comment</span><span>Callout</span><span>Highlight</span><span>Stamp</span><span class="s">AI Review</span><span>Overlay</span><span>Compare PDFs</span></div>
+    <div class="body">
+      <div class="canvas">
+        <svg viewBox="0 0 640 380" xmlns="http://www.w3.org/2000/svg" font-family="'Roboto Condensed','Arial Narrow',Arial,sans-serif" fill="#1d2733">
+          <defs>
+            <g id="mh"><circle r="7.5" fill="#fbfbf9" stroke="#1d2733" stroke-width="1.6"/><path d="M-7.5 0H7.5M0-7.5V7.5" stroke="#1d2733" stroke-width="1"/></g>
+            <g id="co"><circle r="3" fill="#fbfbf9" stroke="#1d2733" stroke-width="1.1"/></g>
+            <style>.t{font-size:8.5px}.b{font-weight:700}.h{paint-order:stroke;stroke:#fbfbf9;stroke-width:3px;stroke-linejoin:round}</style>
+          </defs>
+          <rect width="640" height="380" fill="#fbfbf9"/>
+          <rect x="6" y="6" width="628" height="368" fill="none" stroke="#1d2733" stroke-width="1.5"/>
+          <!-- lots -->
+          <g stroke="#1d2733" stroke-width=".8" fill="none">
+            <path d="M40 36H620M40 335H620"/>
+            <path d="M40 36V100M190 36V100M340 36V100M490 36V100M620 36V100"/>
+            <path d="M40 270V335M190 270V335M340 270V335M490 270V335M620 270V335"/>
+            <g stroke-width="1"><rect x="75" y="48" width="80" height="34"/><rect x="225" y="48" width="80" height="34"/><rect x="375" y="48" width="80" height="34"/><rect x="515" y="48" width="80" height="34"/>
+            <rect x="75" y="290" width="80" height="34"/><rect x="225" y="290" width="80" height="34"/><rect x="375" y="290" width="80" height="34"/><rect x="515" y="290" width="80" height="34"/></g>
+          </g>
+          <g class="t" text-anchor="middle" fill="#3a4757">
+            <text x="115" y="94">LOT 11</text><text x="265" y="94">LOT 12</text><text x="415" y="94">LOT 13</text><text x="555" y="94">LOT 14</text>
+            <text x="115" y="283">LOT 21</text><text x="265" y="283">LOT 22</text><text x="415" y="283">LOT 23</text><text x="555" y="283">LOT 24</text>
+          </g>
+          <!-- street -->
+          <g fill="none">
+            <path d="M6 100H634M6 270H634" stroke="#5f6b78" stroke-width=".9" stroke-dasharray="10 3 2 3"/>
+            <path d="M6 130H634M6 240H634" stroke="#1d2733" stroke-width="1.2"/>
+            <path d="M6 185H634" stroke="#5f6b78" stroke-width=".7" stroke-dasharray="14 3 2 3"/>
+          </g>
+          <text class="t" x="48" y="160" font-style="italic" fill="#3a4757">MAPLE STREET</text>
+          <!-- laterals -->
+          <g stroke="#1d2733" stroke-width="1" fill="none">
+            <path d="M115 185V100M265 185V100M415 185V100M555 185V100M115 185V270M265 185V270M415 185V270M555 185V270"/>
+          </g>
+          <use href="#co" x="115" y="100"/><use href="#co" x="415" y="100"/><use href="#co" x="555" y="100"/>
+          <use href="#co" x="115" y="270"/><use href="#co" x="265" y="270"/><use href="#co" x="415" y="270"/><use href="#co" x="555" y="270"/>
+          <text class="t h" x="119" y="116" fill="#3a4757">4" SS SERVICE</text>
+          <!-- sewer main -->
+          <path d="M6 185H634" stroke="#1d2733" stroke-width="2.8"/>
+          <g fill="#1d2733"><path d="M74 181L84 185L74 189z"/><path d="M374 181L384 185L374 189z"/><path d="M594 181L604 185L594 189z"/></g>
+          <use href="#mh" x="190" y="185"/><use href="#mh" x="340" y="185"/><use href="#mh" x="490" y="185"/>
+          <g class="t">
+            <text x="200" y="152" class="b">SSMH-3</text><text x="200" y="161">RIM 412.80</text><text x="200" y="170">INV OUT 405.90</text>
+            <text x="350" y="143" class="b">SSMH-4</text><text x="350" y="152">RIM 412.60</text><text x="350" y="161">INV IN 405.45</text><text x="350" y="170">INV OUT 405.35</text>
+            <text x="500" y="143" class="b">SSMH-5</text><text x="500" y="152">RIM 412.35</text><text x="500" y="161">INV IN 404.60</text><text x="500" y="170">INV OUT 404.50</text>
+            <text class="h" x="150" y="177" text-anchor="middle">8" PVC SS</text>
+            <text class="h" x="548" y="177" text-anchor="middle">8" PVC SS @ 0.50%</text>
+            <text class="h" x="181" y="204" text-anchor="end">11+50</text><text class="h" x="349" y="204">13+00</text><text class="h" x="499" y="204">14+50</text>
+          </g>
+          <!-- revision cloud (2 rows x 6 scallops) -->
+          <path d="M208 192a9.5 9.5 0 0 1 19 0a9.5 9.5 0 0 1 19 0a9.5 9.5 0 0 1 19 0a9.5 9.5 0 0 1 19 0a9.5 9.5 0 0 1 19 0a9.5 9.5 0 0 1 19 0a8.5 8.5 0 0 1 0 17a8.5 8.5 0 0 1 0 17a9.5 9.5 0 0 1-19 0a9.5 9.5 0 0 1-19 0a9.5 9.5 0 0 1-19 0a9.5 9.5 0 0 1-19 0a9.5 9.5 0 0 1-19 0a9.5 9.5 0 0 1-19 0a8.5 8.5 0 0 1 0-17a8.5 8.5 0 0 1 0-17z" fill="none" stroke="#e5483f" stroke-width="1.8"/>
+          <text class="t h" x="265" y="206" text-anchor="middle">150 LF 8" PVC</text>
+          <text class="t h b" x="265" y="217" text-anchor="middle">S = 0.30%</text>
+          <g><circle cx="322" cy="192" r="8" fill="#e5483f"/><text x="322" y="195.5" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">1</text></g>
+          <g><circle cx="265" cy="100" r="8" fill="#e5483f"/><text x="265" y="103.5" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">2</text></g>
+          <!-- north arrow + scale -->
+          <text class="t" x="20" y="24" font-weight="700">SCALE: 1" = 40'</text>
+          <path d="M604 11L598 31L604 27L610 31z" fill="#1d2733"/><text class="t b" x="616" y="22">N</text>
+          <!-- title block -->
+          <path d="M6 340H634" stroke="#1d2733" stroke-width="1.5"/>
+          <text x="20" y="355" font-size="11" font-weight="700">C-101  SANITARY SEWER PLAN</text>
+          <text class="t" x="20" y="367">MAPLE STREET &#8212; STA 10+00 TO 15+60</text>
+          <text class="t" x="620" y="355" text-anchor="end">SHEET 3 OF 12</text>
+          <text class="t" x="620" y="367" text-anchor="end">REV 1</text>
+        </svg>
+      </div>
+      <aside class="pane">
+        <div class="pt"><span class="on">Comments 2</span><span>Markups</span><span>Standards</span><span>AI</span></div>
+        <div class="cm"><h4><i>1</i>AI Review &middot; Sheet C-101</h4><p>8" sanitary sewer from SSMH-3 to SSMH-4 is shown at 0.30%. Minimum is 0.40%.</p><small>Open &middot; Reviewer</small></div>
+        <div class="cm"><h4><i>2</i>AI Review &middot; Sheet C-101</h4><p>Lot 12 service lateral has no cleanout at the right-of-way line.</p><small>Open &middot; Reviewer</small></div>
+      </aside>
+    </div>
+  </div>
+  <p class="fine" style="text-align:center">Sample sheet and comments for illustration.</p>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <h2>Everything a plan reviewer reaches for</h2>
+    <p class="sub">Familiar markup tools on a fast renderer that stays responsive on dense CAD sheets.</p>
+    <div class="grid">
+      <div><h3>Markup and stamps</h3><p>Clouds, callouts, text, highlights, pins and images, plus dynamic stamps that fill in your name and the date.</p></div>
+      <div><h3>Measure to scale</h3><p>Length, area and count measurements with calibration, rulers and grid on every sheet.</p></div>
+      <div><h3>Compare revisions</h3><p>Align two versions, auto-cloud the differences, review side by side and export a diff PDF.</p></div>
+      <div><h3>Edit PDF text</h3><p>Change text directly in the page, with bundled fonts that export identically in any PDF viewer.</p></div>
+      <div><h3>Organize pages</h3><p>Drag to reorder, insert, replace, extract and rotate pages while markups follow the sheets.</p></div>
+      <div><h3>Offline OCR</h3><p>Make scanned and CAD-plotted sheets searchable using the OCR built into Windows. Nothing is uploaded.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="ai">
+  <div class="wrap two">
+    <div>
+      <h2>RevLine-Civil AI</h2>
+      <p class="sub">A specialized AI assistant for civil plan review that runs on your machine. Drawing files are processed locally; account activation, the initial AI engine download and update checks require an internet connection.</p>
+      <ul class="check">
+        <li>Checks drawing scale, pipe slopes, rim and invert consistency, cover depth and required callouts</li>
+        <li>Reads CAD sheets, including scanned and plotted text, with OCR</li>
+        <li>Adds findings as comments you can accept, edit or delete</li>
+        <li>Works from your municipality's standards PDFs</li>
+        <li>Trained on synthetic examples only, with no client files</li>
+      </ul>
+    </div>
+    <div>
+      <div class="find"><b>Sheet C-101</b><span>8" sanitary sewer between SSMH-3 and SSMH-4 is shown at 0.30%. Minimum is 0.40%.</span></div>
+      <div class="find"><b>Sheet C-101</b><span>Lot 12 service lateral has no cleanout at the right-of-way line.</span></div>
+      <p class="fine">AI findings are a first pass to support your judgment. A qualified person should always verify them.</p>
+    </div>
+  </div>
+</section>
+
+<section id="video">
+  <div class="wrap">
+    <h2>See it work</h2>
+    <p class="sub">A short tour of a real review, from opening a plan set to the final comment list.</p>
+    <div class="video" id="videoBox">Product video coming soon.</div>
+  </div>
+</section>
+
+<section id="beta">
+  <div class="wrap">
+    <h2>How the free beta works</h2>
+    <p class="sub">We are inviting a limited group of plan reviewers, designers and engineers to test RevLine.IQ at no cost for the beta period.</p>
+    <ol class="steps">
+      <li><strong>Apply</strong>Tell us about your work and the kinds of plans you review.</li>
+      <li><strong>Get a key</strong>Approved applicants receive a beta license key and a download link by email.</li>
+      <li><strong>Install and activate</strong>Enter your key. The AI engine downloads once, then runs offline.</li>
+      <li><strong>Send feedback</strong>Tell us what to fix and what is missing using the feedback form.</li>
+    </ol>
+    <div class="notice"><b>PRE-RELEASE BETA SOFTWARE</b>Bugs may occur and features may change without notice. Always back up your original PDFs.</div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <details><summary>Is the beta really free?</summary><p>Yes. Beta license keys cost nothing and are valid for a limited beta period. The end date will be announced to participants ahead of time.</p></details>
+    <details><summary>Does it need an internet connection?</summary><p>An internet connection is needed to activate your key, download the AI engine and check for updates. Drawing review and markup are performed locally; AI checks run locally after the engine is installed.</p></details>
+    <details><summary>Does my plan data leave my computer?</summary><p>Drawing files are opened and processed locally, and AI inference runs on your device. The application may contact its licensing and update services, and the AI engine is downloaded after activation.</p></details>
+    <details><summary>What do I need to run it?</summary><p>Windows 10 or 11 (64-bit). The installer is about 133 MB, and the AI engine is a separate download of roughly 1 GB after activation. A recent GPU speeds up AI review, but it also runs on CPU.</p></details>
+    <details><summary>Will Windows warn me when I install?</summary><p>Possibly. Beta builds are not yet code-signed, so Windows SmartScreen may show a caution screen. Choose "More info", then "Run anyway" if you trust the download. Signing is planned before public release.</p></details>
+    <details><summary>Is it a replacement for a licensed engineer's review?</summary><p>No. RevLine.IQ supports reviewers of any role. AI output is advisory, and professional judgment stays with you.</p></details>
+    <details><summary>Mac or Linux?</summary><p>Not yet. Windows is the only supported platform during the beta.</p></details>
+  </div>
+</section>
+
+<section class="band" id="apply">
+  <div class="wrap">
+    <h2>Join the beta</h2>
+    <p class="sub">Applications take about two minutes. Already in the beta? Your feedback shapes what we build next.</p>
+    <div class="cta">
+      <a class="btn" data-link="apply" href="#apply">Apply for beta access</a>
+      <a class="btn ghost" data-link="feedback" href="#apply">Give beta feedback</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; <span id="yr">2026</span> RevLine.IQ. Beta software provided as is under the beta license agreement.</span>
+    <span><a data-link="linkedin" href="#top">LinkedIn</a><a data-link="email" href="#top">Contact</a></span>
+  </div>
+</footer>
+
+<script>
+/* Edit these values, then redeploy. Empty values hide or soften the matching element. */
+const CONFIG = {
+  apply:    "",  // Google Form: beta application URL
+  feedback: "",  // Google Form: beta feedback URL
+  linkedin: "",  // LinkedIn company page URL
+  email:    "revline.iq@proton.me",  // contact address
+  video:    ""   // YouTube embed URL, e.g. "https://www.youtube-nocookie.com/embed/VIDEO_ID"
+};
+document.getElementById("yr").textContent = new Date().getFullYear();
+document.querySelectorAll("[data-link]").forEach(a=>{
+  const k=a.dataset.link, v=CONFIG[k];
+  if(!v){ if(k==="linkedin"||k==="email"||k==="feedback"){a.style.display="none"} return; }
+  a.href = k==="email" ? "mailto:"+v : v;
+  if(k!=="email"){a.target="_blank";a.rel="noopener"}
+});
+if(CONFIG.video){
+  document.getElementById("videoBox").innerHTML =
+    '<iframe src="'+CONFIG.video+'" title="RevLine.IQ product demo" allow="fullscreen; picture-in-picture" loading="lazy" allowfullscreen></iframe>';
+}
+</script>
+</body>
+</html>
