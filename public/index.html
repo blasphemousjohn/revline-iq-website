@@ -28,7 +28,7 @@ a{color:inherit}
 header{border-bottom:1px solid var(--line);background:#0a0f15;position:sticky;top:0;z-index:5}
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;text-decoration:none}
-.logo i{width:24px;height:24px;border-radius:6px;background:var(--blue);display:grid;place-items:center;font:700 14px var(--sans);font-style:normal;color:#fff}
+.logo img{width:28px;height:28px;object-fit:contain;display:block}
 .tag{font:600 10.5px var(--sans);letter-spacing:.5px;color:var(--amber);border:1px solid #6b4a2b;background:#2a1d10;padding:1px 6px;border-radius:4px}
 nav{display:flex;align-items:center;gap:22px}
 nav a{text-decoration:none;color:var(--mute);font-size:14px;font-weight:500}
@@ -117,7 +117,10 @@ footer a{margin-left:16px}
 <body>
 <header>
   <div class="wrap">
-    <a class="logo" href="#top"><i>R</i>RevLine.IQ <span class="tag">BETA</span></a>
+    <a class="logo" href="#top">
+      <img src="/revline-icon.ico" alt="RevLine.IQ logo">
+      RevLine.IQ <span class="tag">BETA</span>
+    </a>
     <nav>
       <a href="#features">Features</a>
       <a href="#ai">AI review</a>
