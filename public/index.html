@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/x-icon" href="/revline-icon.ico">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RevLine.IQ – Offline PDF markup and AI review for civil plan sets</title>
-<meta name="description" content="RevLine.IQ is a Windows PDF suite for civil and site engineering plan review, with markup, measurement, revision compare and an on-device AI reviewer. Apply for the free beta.">
-<meta property="og:title" content="RevLine.IQ – PDF review built for civil plan sets">
-<meta property="og:description" content="Markup, measure, compare and run an on-device AI review. Free beta for select reviewers.">
+<link rel="icon" type="image/x-icon" href="/revline-icon.ico">
+<title>RevLine.IQ — Offline Engineering PDF Review &amp; Local Civil AI</title>
+<meta name="description" content="RevLine.IQ is a Windows desktop PDF review suite for civil engineering plan sets and reports—with markup, measurement, revision compare, page organization, and 100% offline on-device AI review. Your plans never leave your computer.">
+<meta property="og:title" content="RevLine.IQ — Offline Engineering PDF Review &amp; Local Civil AI">
+<meta property="og:description" content="CAD-ready PDF markup, measurement, revision compare, page organization, and 100% offline on-device Civil AI review (<= 2 GB RAM). Zero cloud uploads. Apply for the free Windows beta.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0d1219">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,60 +33,72 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 nav{display:flex;align-items:center;gap:22px}
 nav a{text-decoration:none;color:var(--mute);font-size:14px;font-weight:500}
 nav a:hover{color:var(--text)}
-.btn{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff!important;padding:10px 18px;border-radius:6px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--blue)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff!important;padding:10px 18px;border-radius:6px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--blue);cursor:pointer;font-family:inherit}
 .btn:hover{background:#1f58e6}
 .btn.ghost{background:transparent;color:var(--text)!important;border-color:#33405a}
 .btn.ghost:hover{background:var(--panel);border-color:var(--blue2)}
 nav .btn{padding:7px 14px;font-size:14px}
-.hero{text-align:center;padding:68px 0 36px}
-h1{font-size:clamp(32px,5.2vw,52px);line-height:1.1;margin:0 auto 18px;letter-spacing:-.8px;font-weight:700;max-width:15em}
-.lede{color:var(--mute);max-width:36em;margin:0 auto 28px;font-size:18px}
+.hero{text-align:center;padding:58px 0 36px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.4px;color:#86efac;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.28);padding:5px 12px;border-radius:999px;margin-bottom:18px}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.1;margin:0 auto 18px;letter-spacing:-.8px;font-weight:700;max-width:16em}
+.lede{color:var(--mute);max-width:39em;margin:0 auto 28px;font-size:17.5px}
 .cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 .fine{font-size:13.5px;color:var(--mute);margin:14px 0 0}
 /* app window mock */
-.shot{padding:20px 0 72px}
+.shot{padding:16px 0 68px}
 .win{border:1px solid var(--line);border-radius:10px;background:#0a0f15;overflow:hidden;box-shadow:0 30px 90px #000a,0 0 0 1px #0006}
-.tb{height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:12px;border-bottom:1px solid var(--line)}
-.tb b{font-weight:600}.tb span{color:var(--mute)}
-.tb em{font-style:normal;color:var(--mute);font-size:11px;letter-spacing:6px}
-.tabs{display:flex;gap:2px;padding:0 10px;border-bottom:1px solid var(--line);background:#0d1219;font-size:11.5px;font-weight:500;color:var(--mute)}
-.tabs span{padding:9px 12px}
+.tb{height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:12px;border-bottom:1px solid var(--line);gap:8px}
+.tb b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb span{color:var(--mute)}
+.tb em{font-style:normal;color:var(--mute);font-size:11px;letter-spacing:6px;flex-shrink:0}
+.tabs{display:flex;gap:2px;padding:0 10px;border-bottom:1px solid var(--line);background:#0d1219;font-size:11.5px;font-weight:500;color:var(--mute);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs span{padding:9px 11px;white-space:nowrap;flex-shrink:0}
 .tabs .file{background:var(--blue);color:#fff;font-weight:600;margin:4px 6px 0 0;border-radius:3px 3px 0 0;padding:5px 14px}
 .tabs .on{color:var(--text);box-shadow:inset 0 -2px var(--blue)}
-.tools{display:flex;gap:16px;padding:9px 16px;border-bottom:1px solid var(--line);background:#101720;font-size:11.5px;font-weight:500;overflow:hidden;white-space:nowrap}
+.tools{display:flex;gap:14px;padding:9px 16px;border-bottom:1px solid var(--line);background:#101720;font-size:11.5px;font-weight:500;overflow:hidden;white-space:nowrap}
 .tools span.o{border:1px solid var(--blue);color:var(--blue2);padding:2px 9px;border-radius:4px}
-.tools span.s{border-left:1px solid var(--line);padding-left:16px}
-.body{display:grid;grid-template-columns:1fr 262px}
+.tools span.s{border-left:1px solid var(--line);padding-left:14px}
+.body{display:grid;grid-template-columns:1fr 272px}
 .canvas{background:#0f151d radial-gradient(#1b2431 1px,transparent 1px) 0 0/14px 14px;padding:22px}
 .canvas svg{display:block;width:100%;height:auto;box-shadow:0 8px 30px #0009}
 .pane{border-left:1px solid var(--line);background:#0d1219;font-size:12px}
-.pt{display:flex;gap:14px;padding:10px 14px;border-bottom:1px solid var(--line);color:var(--mute);font-weight:500}
+.pt{display:flex;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);color:var(--mute);font-weight:500;font-size:11.5px}
+.pt span{white-space:nowrap}
 .pt .on{color:var(--blue2);font-weight:600}
 .cm{margin:12px;border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:10px 12px}
 .cm h4{margin:0 0 4px;font-size:12px;display:flex;align-items:center;gap:8px}
-.cm h4 i{width:18px;height:18px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:700 10.5px var(--sans);font-style:normal}
+.cm h4 i{width:18px;height:18px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:700 10.5px var(--sans);font-style:normal;flex-shrink:0}
 .cm p{margin:0;color:var(--mute);line-height:1.5}
 .cm small{display:block;margin-top:6px;color:#667284}
+.cap-mob{display:none}
 /* sections */
 section{padding:60px 0;border-top:1px solid var(--line)}
 h2{font-size:28px;margin:0 0 10px;letter-spacing:-.4px}
-.sub{color:var(--mute);margin:0 0 30px;max-width:40em}
+.sub{color:var(--mute);margin:0 0 30px;max-width:44em}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .grid div,.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px}
 .grid h3{font-size:16px;margin:0 0 6px}
 .grid p{margin:0;font-size:14.5px;color:var(--mute)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
 .check{list-style:none;padding:0;margin:0}
-.check li{padding:9px 0 9px 28px;border-bottom:1px solid var(--line);position:relative;font-size:15.5px}
+.check li{padding:9px 0 9px 28px;border-bottom:1px solid var(--line);position:relative;font-size:15px}
 .check li::before{content:"";position:absolute;left:3px;top:15px;width:11px;height:6px;border-left:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(-45deg)}
+.check li strong{color:var(--text)}
 .find{border-left:3px solid var(--red);border-radius:6px;margin-bottom:12px;padding:14px 16px;background:var(--panel);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14.5px}
 .find b{display:block;margin-bottom:2px;font-size:13.5px}
 .find span{color:var(--mute)}
+.privacy-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:32px}
+.privacy-strip .card{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.privacy-strip .card.local{border-color:rgba(34,197,94,.32);background:linear-gradient(180deg,rgba(34,197,94,.07),var(--panel))}
+.privacy-strip h3{margin:0 0 6px;font-size:14.5px;color:var(--text)}
+.privacy-strip p{margin:0;font-size:13.5px;color:var(--mute);line-height:1.55}
 ol.steps{list-style:none;margin:0 0 24px;padding:0;counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 ol.steps li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;font-size:14.5px;color:var(--mute)}
 ol.steps li::before{content:counter(s);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:12.5px;margin-bottom:10px}
 ol.steps strong{display:block;color:var(--text);font-size:16px;margin-bottom:3px}
-.notice{border:1px solid #4a3220;background:#1b1410;border-radius:8px;padding:12px 16px;font-size:13.5px;color:#b98a62;max-width:46em}
+.notice{border:1px solid #4a3220;background:#1b1410;border-radius:8px;padding:12px 16px;font-size:13.5px;color:#b98a62;max-width:50em}
 .notice b{display:block;font-size:11px;letter-spacing:.6px;margin-bottom:2px;color:var(--amber)}
 .video{aspect-ratio:16/9;border:1px solid var(--line);border-radius:10px;background:var(--panel);display:grid;place-items:center;color:var(--mute);overflow:hidden}
 .video iframe{width:100%;height:100%;border:0}
@@ -95,22 +107,30 @@ summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-cont
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font-size:20px;line-height:1;color:var(--blue2)}
 details[open] summary::after{content:"\2013"}
-details p{margin:10px 0 0;color:var(--mute);font-size:15px;max-width:44em}
+details p{margin:10px 0 0;color:var(--mute);font-size:15px;max-width:48em}
 .band{background:linear-gradient(180deg,#101b33,#0d1219);text-align:center}
 .band .sub{margin-left:auto;margin-right:auto}
 footer{padding:26px 0 40px;font-size:13.5px;color:var(--mute);border-top:1px solid var(--line)}
-footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-footer a{margin-left:16px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer a,footer button.link-btn{margin-left:16px;background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0;text-decoration:underline}
+footer a:first-child,footer button.link-btn:first-child{margin-left:0}
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;max-width:560px;width:calc(100% - 32px);padding:24px;box-shadow:0 24px 70px #000b}
+dialog::backdrop{background:rgba(5,8,13,.75)}
+dialog h3{margin:0 0 10px;font-size:18px}
+dialog p{margin:0 0 12px;font-size:14.5px;color:var(--mute)}
+dialog ul{margin:0 0 16px;padding-left:20px;font-size:14px;color:var(--mute)}
+dialog li{margin-bottom:6px}
 @media (max-width:860px){
   .body{grid-template-columns:1fr}.pane{display:none}
+  .cap-desk{display:none}.cap-mob{display:inline}
   .two{grid-template-columns:1fr;gap:28px}
-  .grid{grid-template-columns:1fr 1fr}
+  .grid,.privacy-strip{grid-template-columns:1fr 1fr}
   ol.steps{grid-template-columns:1fr 1fr}
   nav a:not(.btn){display:none}
   .tools span:nth-child(n+6){display:none}
   .canvas{padding:12px}
 }
-@media (max-width:520px){.grid,ol.steps{grid-template-columns:1fr}.hero{padding-top:44px}}
+@media (max-width:560px){.grid,.privacy-strip,ol.steps{grid-template-columns:1fr}.hero{padding-top:42px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -123,7 +143,7 @@ footer a{margin-left:16px}
     </a>
     <nav>
       <a href="#features">Features</a>
-      <a href="#ai">AI review</a>
+      <a href="#ai">Offline AI</a>
       <a href="#beta">Beta</a>
       <a href="#faq">FAQ</a>
       <a class="btn" data-link="apply" href="#apply">Apply for beta</a>
@@ -133,17 +153,18 @@ footer a{margin-left:16px}
 
 <main id="top">
 <div class="wrap hero">
-  <h1>PDF review, built for civil plan sets.</h1>
-  <p class="lede">Mark up sheets, measure to scale, compare revisions and run an AI plan check that stays on your computer. Drawing files are processed locally. Activation, the initial AI engine download and update checks require an internet connection.</p>
+  <div class="eyebrow"><i></i>100% On-Device AI &middot; Zero Cloud Plan Uploads &middot; Windows Desktop</div>
+  <h1>Offline PDF review &amp; local AI, built for civil engineering.</h1>
+  <p class="lede">Mark up dense CAD sheets, measure to scale, compare revisions, organize pages, and run an on-device AI reviewer against your local design standards&mdash;without ever transmitting confidential plans off your computer.</p>
   <div class="cta">
     <a class="btn" data-link="apply" href="#apply">Apply for the free beta</a>
-    <a class="btn ghost" href="#video">Watch the demo</a>
+    <a class="btn ghost" id="heroSecondaryBtn" href="#features">Explore features</a>
   </div>
-  <p class="fine">Windows 10/11, 64-bit. Beta access is limited and by invitation.</p>
+  <p class="fine">Windows 10/11 (64-bit) &middot; Runs in &le; 2 GB RAM &middot; Free closed beta by invitation.</p>
 </div>
 
 <div class="wrap shot">
-  <div class="win" role="img" aria-label="RevLine.IQ window showing a sanitary sewer plan sheet with a red revision cloud and two AI review comments in the side panel">
+  <div class="win" role="img" aria-label="RevLine.IQ desktop window showing a sanitary sewer plan sheet with a red revision cloud and local AI review comments">
     <div class="tb"><span>&nbsp;</span><b>C-101 Sanitary Sewer Plan <span>&mdash; RevLine.IQ</span> <span class="tag">BETA</span></b><em>&minus;&#9633;&times;</em></div>
     <div class="tabs"><span class="file">FILE</span><span class="on">HOME</span><span>EDIT</span><span>INSERT</span><span>MARKUP</span><span>MEASURE</span><span>REVIEW</span><span>VIEW</span><span>HELP</span></div>
     <div class="tools"><span>New</span><span class="o">Open PDF</span><span>Save</span><span>Export</span><span class="s">Add Comment</span><span>Callout</span><span>Highlight</span><span>Stamp</span><span class="s">AI Review</span><span>Overlay</span><span>Compare PDFs</span></div>
@@ -192,7 +213,7 @@ footer a{margin-left:16px}
             <text x="350" y="143" class="b">SSMH-4</text><text x="350" y="152">RIM 412.60</text><text x="350" y="161">INV IN 405.45</text><text x="350" y="170">INV OUT 405.35</text>
             <text x="500" y="143" class="b">SSMH-5</text><text x="500" y="152">RIM 412.35</text><text x="500" y="161">INV IN 404.60</text><text x="500" y="170">INV OUT 404.50</text>
             <text class="h" x="150" y="177" text-anchor="middle">8" PVC SS</text>
-            <text class="h" x="548" y="177" text-anchor="middle">8" PVC SS @ 0.50%</text>
+            <text class="h" x="572" y="204" text-anchor="middle">8" PVC SS @ 0.50%</text>
             <text class="h" x="181" y="204" text-anchor="end">11+50</text><text class="h" x="349" y="204">13+00</text><text class="h" x="499" y="204">14+50</text>
           </g>
           <!-- revision cloud (2 rows x 6 scallops) -->
@@ -213,93 +234,113 @@ footer a{margin-left:16px}
         </svg>
       </div>
       <aside class="pane">
-        <div class="pt"><span class="on">Comments 2</span><span>Markups</span><span>Standards</span><span>AI</span></div>
-        <div class="cm"><h4><i>1</i>AI Review &middot; Sheet C-101</h4><p>8" sanitary sewer from SSMH-3 to SSMH-4 is shown at 0.30%. Minimum is 0.40%.</p><small>Open &middot; Reviewer</small></div>
-        <div class="cm"><h4><i>2</i>AI Review &middot; Sheet C-101</h4><p>Lot 12 service lateral has no cleanout at the right-of-way line.</p><small>Open &middot; Reviewer</small></div>
+        <div class="pt"><span class="on">Comments (2)</span><span>Markups</span><span>Standards</span><span>AI</span></div>
+        <div class="cm"><h4><i>1</i>AI Review &middot; Sheet C-101</h4><p>8" sanitary sewer from SSMH-3 to SSMH-4 is shown at 0.30%. Minimum is 0.40%.</p><small>Open &middot; Local AI &middot; Offline</small></div>
+        <div class="cm"><h4><i>2</i>AI Review &middot; Sheet C-101</h4><p>Lot 12 service lateral has no cleanout at the right-of-way line.</p><small>Open &middot; Local AI &middot; Offline</small></div>
       </aside>
     </div>
   </div>
-  <p class="fine" style="text-align:center">Sample sheet and comments for illustration.</p>
+  <p class="fine" style="text-align:center"><span class="cap-desk">Sample civil sheet and local AI review comments for illustration.</span><span class="cap-mob">Sample civil sheet mockup for illustration.</span></p>
 </div>
 
 <section id="features">
   <div class="wrap">
-    <h2>Everything a plan reviewer reaches for</h2>
-    <p class="sub">Familiar markup tools on a fast renderer that stays responsive on dense CAD sheets.</p>
+    <h2>Everything a civil plan reviewer reaches for</h2>
+    <p class="sub">Familiar desktop markup tools powered by a high-speed PDF engine built to stay responsive on dense 24"&times;36" CAD sheets&mdash;with zero external web dependencies.</p>
     <div class="grid">
-      <div><h3>Markup and stamps</h3><p>Clouds, callouts, text, highlights, pins and images, plus dynamic stamps that fill in your name and the date.</p></div>
-      <div><h3>Measure to scale</h3><p>Length, area and count measurements with calibration, rulers and grid on every sheet.</p></div>
-      <div><h3>Compare revisions</h3><p>Align two versions, auto-cloud the differences, review side by side and export a diff PDF.</p></div>
-      <div><h3>Edit PDF text</h3><p>Change text directly in the page, with bundled fonts that export identically in any PDF viewer.</p></div>
-      <div><h3>Organize pages</h3><p>Drag to reorder, insert, replace, extract and rotate pages while markups follow the sheets.</p></div>
-      <div><h3>Offline OCR</h3><p>Make scanned and CAD-plotted sheets searchable using the OCR built into Windows. Nothing is uploaded.</p></div>
+      <div><h3>Markup, stamps &amp; letters</h3><p>Revision clouds, callouts, justified text, chisel-tip highlighter, pins, images, dynamic auto-dated stamps, Submittal Review Blocks, and formatted Comment Letter &amp; CSV exports.</p></div>
+      <div><h3>Measure to scale</h3><p>Distance, rectangular area, and polygon area takeoffs with 2-point scale calibration plus document-calibrated rulers and grids in US customary or metric units.</p></div>
+      <div><h3>Compare revisions</h3><p>Overlay two submittals, align sheets with a 2-point registration wizard, auto-cloud meaningful changes, inspect side by side, and export a color-coded diff PDF.</p></div>
+      <div><h3>Edit PDF text &amp; whiteout</h3><p>Edit existing PDF or OCR text directly on the sheet with 7 bundled commercial-safe fonts embedded natively on export, plus paper-sampled whiteout masking.</p></div>
+      <div><h3>Organize &amp; replace pages</h3><p>Drag-and-drop reorder, insert PDF or blank sheets, duplicate, extract, rotate, or replace revised sheets while keeping existing markups, pins, and stamps intact.</p></div>
+      <div><h3>Offline Windows OCR</h3><p>Turn scanned drawings and AutoCAD SHX plotted text into searchable or editable text using built-in Windows OCR. Nothing is ever uploaded.</p></div>
     </div>
   </div>
 </section>
 
 <section id="ai">
-  <div class="wrap two">
-    <div>
-      <h2>RevLine-Civil AI</h2>
-      <p class="sub">A specialized AI assistant for civil plan review that runs on your machine. Drawing files are processed locally; account activation, the initial AI engine download and update checks require an internet connection.</p>
-      <ul class="check">
-        <li>Checks drawing scale, pipe slopes, rim and invert consistency, cover depth and required callouts</li>
-        <li>Reads CAD sheets, including scanned and plotted text, with OCR</li>
-        <li>Adds findings as comments you can accept, edit or delete</li>
-        <li>Works from your municipality's standards PDFs</li>
-        <li>Trained on synthetic examples only, with no client files</li>
-      </ul>
+  <div class="wrap">
+    <div class="two">
+      <div>
+        <h2>RevLine-Civil AI &mdash; 100% Offline &amp; On-Device</h2>
+        <p class="sub">Confidential client drawings, NDA projects, and public works submittals should never be uploaded to third-party cloud AI servers. RevLine-Civil runs directly on your Windows PC in under 2 GB of RAM&mdash;with zero plan uploads and zero per-page AI tokens.</p>
+        <ul class="check">
+          <li><strong>Completely offline AI review:</strong> Once installed, all drawing processing, OCR, and AI inference happen locally on your workstation (GPU-accelerated or CPU).</li>
+          <li><strong>Plan sets &amp; engineering reports:</strong> Automatically distinguishes CAD plan sets from H&amp;H, stormwater, and drainage report packages with cross-page consistency checks.</li>
+          <li><strong>Grounded in your local standards:</strong> Load your city, county, or district design standards PDFs alongside custom agency checklists.</li>
+          <li><strong>Engineering-focused checks:</strong> Flags scale omissions, pipe slopes, rim/invert mismatches, cover depth, hydraulic parameters, and missing callouts&mdash;including SHX &amp; scanned sheets via offline OCR.</li>
+          <li><strong>Human reviewer stays in control:</strong> Findings appear as editable review suggestions you can approve as pins, revise, dismiss, or export into a formal comment letter.</li>
+          <li><strong>Clean-room trained:</strong> Fine-tuned exclusively on synthetic engineering review examples&mdash;zero client plans used in training.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="find"><b>[Sec. 4.2] Sheet C-101</b><span>8" sanitary sewer between SSMH-3 and SSMH-4 is shown at 0.30%. Minimum slope per loaded standards is 0.40%.</span></div>
+        <div class="find"><b>[Sec. 4.8] Sheet C-101</b><span>Lot 12 service lateral is missing a cleanout at the right-of-way line.</span></div>
+        <div class="find"><b>[Stormwater Ch. 3] Report Pg 4</b><span>Detention basin interior side slopes are listed as 2H:1V; loaded stormwater manual requires 3H:1V maximum.</span></div>
+        <p class="fine">AI suggestions are an offline first pass to support human reviewers. A qualified reviewer must always verify every finding.</p>
+      </div>
     </div>
-    <div>
-      <div class="find"><b>Sheet C-101</b><span>8" sanitary sewer between SSMH-3 and SSMH-4 is shown at 0.30%. Minimum is 0.40%.</span></div>
-      <div class="find"><b>Sheet C-101</b><span>Lot 12 service lateral has no cleanout at the right-of-way line.</span></div>
-      <p class="fine">AI findings are a first pass to support your judgment. A qualified person should always verify them.</p>
+
+    <div class="privacy-strip">
+      <div class="card local">
+        <h3>Stays 100% on your computer</h3>
+        <p>Your PDF plans, engineering reports, municipal standards manuals, markups, review comments, OCR text, and all AI inference stay strictly on your local Windows PC.</p>
+      </div>
+      <div class="card">
+        <h3>Minimal network activity</h3>
+        <p>Internet is only used for initial license key activation, the one-time encrypted AI model download, and optional software update checks. No drawing files are ever transmitted.</p>
+      </div>
+      <div class="card">
+        <h3>Runs on standard office PCs</h3>
+        <p>Fits in &le; 2 GB RAM with automatic Vulkan GPU acceleration or CPU fallback, and unloads cleanly from memory when idle so your workstation stays fast.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="video">
+<section id="video" style="display:none">
   <div class="wrap">
     <h2>See it work</h2>
     <p class="sub">A short tour of a real review, from opening a plan set to the final comment list.</p>
-    <div class="video" id="videoBox">Product video coming soon.</div>
+    <div class="video" id="videoBox"></div>
   </div>
 </section>
 
 <section id="beta">
   <div class="wrap">
     <h2>How the free beta works</h2>
-    <p class="sub">We are inviting a limited group of plan reviewers, designers and engineers to test RevLine.IQ at no cost for the beta period.</p>
+    <p class="sub">We are inviting a limited group of civil engineers, designers, CAD technicians, and municipal plan reviewers across the US and Canada to test RevLine.IQ at no cost during the beta.</p>
     <ol class="steps">
-      <li><strong>Apply</strong>Tell us about your work and the kinds of plans you review.</li>
-      <li><strong>Get a key</strong>Approved applicants receive a beta license key and a download link by email.</li>
-      <li><strong>Install and activate</strong>Enter your key. The AI engine downloads once, then runs offline.</li>
-      <li><strong>Send feedback</strong>Tell us what to fix and what is missing using the feedback form.</li>
+      <li><strong>Apply</strong>Complete the short 2-minute application telling us about the plans and reports you review.</li>
+      <li><strong>Receive your key</strong>Approved testers receive a beta license key (good for 2 Windows PCs) and installer link by email.</li>
+      <li><strong>Install &amp; go offline</strong>Enter your key once. The encrypted AI model downloads one time, then runs 100% offline.</li>
+      <li><strong>Share feedback</strong>Tell us what works, what breaks, and what your review workflow needs next.</li>
     </ol>
-    <div class="notice"><b>PRE-RELEASE BETA SOFTWARE</b>Bugs may occur and features may change without notice. Always back up your original PDFs.</div>
+    <div class="notice"><b>PRE-RELEASE BETA SOFTWARE</b>RevLine.IQ is in active Beta testing. Bugs may occur and features may change without notice. Always keep independent backups of your original PDFs.</div>
   </div>
 </section>
 
 <section id="faq">
   <div class="wrap">
     <h2>Questions</h2>
-    <details><summary>Is the beta really free?</summary><p>Yes. Beta license keys cost nothing and are valid for a limited beta period. The end date will be announced to participants ahead of time.</p></details>
-    <details><summary>Does it need an internet connection?</summary><p>An internet connection is needed to activate your key, download the AI engine and check for updates. Drawing review and markup are performed locally; AI checks run locally after the engine is installed.</p></details>
-    <details><summary>Does my plan data leave my computer?</summary><p>Drawing files are opened and processed locally, and AI inference runs on your device. The application may contact its licensing and update services, and the AI engine is downloaded after activation.</p></details>
-    <details><summary>What do I need to run it?</summary><p>Windows 10 or 11 (64-bit). The installer is about 133 MB, and the AI engine is a separate download of roughly 1 GB after activation. A recent GPU speeds up AI review, but it also runs on CPU.</p></details>
-    <details><summary>Will Windows warn me when I install?</summary><p>Possibly. Beta builds are not yet code-signed, so Windows SmartScreen may show a caution screen. Choose "More info", then "Run anyway" if you trust the download. Signing is planned before public release.</p></details>
-    <details><summary>Is it a replacement for a licensed engineer's review?</summary><p>No. RevLine.IQ supports reviewers of any role. AI output is advisory, and professional judgment stays with you.</p></details>
-    <details><summary>Mac or Linux?</summary><p>Not yet. Windows is the only supported platform during the beta.</p></details>
+    <details><summary>Does any of my plan or project data ever leave my computer?</summary><p>No. Your PDF drawings, engineering reports, standards manuals, markups, OCR text, and AI review prompts are processed 100% locally on your Windows PC and are never uploaded to any cloud server or used for AI training.</p></details>
+    <details><summary>Does RevLine.IQ require an internet connection to use?</summary><p>Only for initial license key activation, the one-time download of the encrypted local AI model, and optional software update checks. Once activated and installed, you can open PDFs, mark up sheets, run OCR, and run full AI plan reviews completely offline.</p></details>
+    <details><summary>Is the beta really free?</summary><p>Yes. Beta license keys are free for approved testers during the beta period (up to 2 workstations per key). Any future transition out of beta will be announced well in advance.</p></details>
+    <details><summary>What hardware do I need to run the local AI?</summary><p>Windows 10 or 11 (64-bit). The thin desktop installer is ~133 MB, and the encrypted local AI model is a separate ~940 MB download after activation. The AI engine fits in &le; 2 GB of RAM—a Vulkan-capable GPU speeds up reviews, and it also runs cleanly on CPU.</p></details>
+    <details><summary>How do software updates work during the beta?</summary><p>RevLine.IQ includes built-in in-app updates (Help &rarr; Check for Updates). Updates are verified by SHA-256 checksum and upgrade in place while automatically preserving your license key, settings, stamps, and downloaded offline AI model.</p></details>
+    <details><summary>Will Windows SmartScreen show a warning during beta install?</summary><p>Possibly. Pre-release beta builds are not yet Authenticode code-signed, so Windows SmartScreen may show a caution prompt. Click "More info", then "Run anyway" if you trust the download. Full Windows code signing is planned prior to public commercial release.</p></details>
+    <details><summary>Does RevLine-Civil AI replace a licensed engineer's review?</summary><p>No. RevLine.IQ is a decision-support tool for reviewers of any role. Automated findings are advisory and must always be independently verified by a qualified reviewer.</p></details>
+    <details><summary>What about macOS or Linux?</summary><p>Windows 10/11 (64-bit) is the supported platform during beta. macOS and Linux support are planned on our longer-term roadmap.</p></details>
   </div>
 </section>
 
 <section class="band" id="apply">
   <div class="wrap">
-    <h2>Join the beta</h2>
-    <p class="sub">Applications take about two minutes. Already in the beta? Your feedback shapes what we build next.</p>
+    <h2>Join the free beta</h2>
+    <p class="sub">Applications take about two minutes. Already testing the beta? Your feedback directly shapes what we build next.</p>
     <div class="cta">
       <a class="btn" data-link="apply" href="#apply">Apply for beta access</a>
-      <a class="btn ghost" data-link="feedback" href="#apply">Give beta feedback</a>
+      <a class="btn ghost" data-link="feedback" href="#apply">Send beta feedback</a>
     </div>
   </div>
 </section>
@@ -307,14 +348,25 @@ footer a{margin-left:16px}
 
 <footer>
   <div class="wrap">
-    <span>&copy; <span id="yr">2026</span> RevLine.IQ. Beta software provided as is under the beta license agreement.</span>
-    <span><a data-link="linkedin" href="#top">LinkedIn</a><a data-link="email" href="#top">Contact</a></span>
+    <span>&copy; <span id="yr">2026</span> RevLine.IQ. Pre-release beta software provided as-is under the Beta EULA.</span>
+    <span><button type="button" class="link-btn" id="openPrivacyBtn">Privacy</button><a data-link="linkedin" href="#top">LinkedIn</a><a data-link="email" href="#top">Contact</a></span>
   </div>
 </footer>
 
-<script>
-/* Edit these values, then redeploy. Empty values hide or soften the matching element. */
+<dialog id="privacyDialog" aria-labelledby="privacyTitle">
+  <h3 id="privacyTitle">Local-First Privacy Guarantee</h3>
+  <p>RevLine.IQ is architected so your sensitive engineering documents stay on your computer.</p>
+  <ul>
+    <li><strong>Zero document uploads:</strong> PDF plan sets, engineering reports, standards manuals, markups, comments, OCR output, and AI prompts never leave your workstation.</li>
+    <li><strong>100% on-device AI:</strong> The RevLine-Civil model runs locally on your CPU or GPU with no third-party cloud LLM APIs.</li>
+    <li><strong>Minimal service requests:</strong> Network calls are strictly limited to license key activation/verification, downloading the encrypted AI model after activation, and checking for software updates.</li>
+  </ul>
+  <p style="margin-bottom:16px">Questions? Contact <a href="mailto:revline.iq@proton.me">revline.iq@proton.me</a>.</p>
+  <button type="button" class="btn" id="closePrivacyBtn" style="padding:8px 16px;font-size:14px">Close</button>
+</dialog>
 
+<script>
+/* Edit these values, then push to main to redeploy automatically on Cloudflare. */
 const CONFIG = {
   apply:    "https://docs.google.com/forms/d/e/1FAIpQLScZguO-4U5ve3uRv4jE1zZvaFQTgEZXyGjY_lQMeD5Nn-kXBQ/viewform",
   feedback: "",
@@ -324,16 +376,33 @@ const CONFIG = {
 };
 
 document.getElementById("yr").textContent = new Date().getFullYear();
-document.querySelectorAll("[data-link]").forEach(a=>{
-  const k=a.dataset.link, v=CONFIG[k];
-  if(!v){ if(k==="linkedin"||k==="email"||k==="feedback"){a.style.display="none"} return; }
-  a.href = k==="email" ? "mailto:"+v : v;
-  if(k!=="email"){a.target="_blank";a.rel="noopener"}
+document.querySelectorAll("[data-link]").forEach(a => {
+  const k = a.dataset.link;
+  const v = CONFIG[k];
+  if (!v) {
+    if (k === "feedback" && CONFIG.email) {
+      a.href = "mailto:" + CONFIG.email + "?subject=RevLine.IQ%20Beta%20Feedback";
+      return;
+    }
+    if (k === "linkedin" || k === "email" || k === "feedback") a.style.display = "none";
+    return;
+  }
+  a.href = k === "email" ? "mailto:" + v : v;
+  if (k !== "email") { a.target = "_blank"; a.rel = "noopener"; }
 });
-if(CONFIG.video){
+
+if (CONFIG.video) {
+  document.getElementById("video").style.display = "";
   document.getElementById("videoBox").innerHTML =
-    '<iframe src="'+CONFIG.video+'" title="RevLine.IQ product demo" allow="fullscreen; picture-in-picture" loading="lazy" allowfullscreen></iframe>';
+    '<iframe src="' + CONFIG.video + '" title="RevLine.IQ product demo" allow="fullscreen; picture-in-picture" loading="lazy" allowfullscreen></iframe>';
+  const heroBtn = document.getElementById("heroSecondaryBtn");
+  if (heroBtn) { heroBtn.href = "#video"; heroBtn.textContent = "Watch the demo"; }
 }
+
+const privDlg = document.getElementById("privacyDialog");
+document.getElementById("openPrivacyBtn").addEventListener("click", () => privDlg.showModal());
+document.getElementById("closePrivacyBtn").addEventListener("click", () => privDlg.close());
+privDlg.addEventListener("click", e => { if (e.target === privDlg) privDlg.close(); });
 </script>
 </body>
 </html>
